@@ -183,14 +183,14 @@ Top Level Configs are configurations for the entire application.
     <tr>
         <td><a href="#app-level-configs"><code>jira</code></a></td>
         <td>
-            <code class="language-json">
-                {
-                    "project-id": "project-id",
-                    "story-issue-type": "12",
-                    "bug-issue-type": "1",
-                    "base-url": "base-url"
-                }
-            </code>
+            <pre lang="json">
+{
+  "project-id": "project-id",
+  "story-issue-type": "12",
+  "bug-issue-type": "1",
+  "base-url": "base-url"
+}
+            </pre>
         </td>
     </tr>
     <tr>
