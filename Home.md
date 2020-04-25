@@ -92,7 +92,40 @@ The compound value tells us the overall sentiment.
 - Compound = 0 means Neutral Review 😐
 
 ## Category
+
+A [review] can be classified/bucketed/grouped into different categories based on what the user is talking about. This is one of the core elements of analyzing user reviews as it helps to get insights on what pain points the users have and the current trend of the application itself.
+
 ## Parsed Review
+
+Fawkes starts with a [review] in the raw format and then goes through a series of transformations. The first step is to parse the user review and convert it to a single format.
+
+For eg. the a review becomes:
+
+```diff
+--- a/data/sample-mint-appstore-raw-feedback.json
++++ b/processed-data/sample-mint-parsed-integrated-review.json
+@@ -1,8 +1,15 @@
+ [
+     {
+-        "updated": "2020-03-15 14:13:17",
+-        "rating": 5,
+-        "version": "7.1.0",
+-        "content": "I just heard about this budgeting app. So I gave it a try. I am impressed thus far. However I still can\u00e2\u20ac\u2122t add all of my financial institutions so my budget is kind of skewed. But other that I can say I\u00e2\u20ac\u2122m more aware of my spending"
++        "app": "sample-mint",
++        "timestamp": "2020/03/15 14:13:17",
++        "message": "I just heard about this budgeting app. So I gave it a try. I am impressed thus far. However I still cant add all of my financial institutions so my budget is kind of skewed. But other that I can say Im more aware of my spending",
++        "channel-type": "appstore",
++        "properties": {
++            "updated": "2020-03-15 14:13:17",
++            "rating": 5,
++            "version": "7.1.0",
++            "content": "I just heard about this budgeting app. So I gave it a try. I am impressed thus far. However I still can\u00e2\u20ac\u2122t add all of my financial institutions so my budget is kind of skewed. But other that I can say I\u00e2\u20ac\u2122m more aware of my spending"
++        },
++        "hash-id": "bd488c4c04431bdd8fb7ddb5dcf84d7a8b0479e2"
+     }
+ ]
+```
+
 ## Processed Review
 
 # Fawkes Pipeline
