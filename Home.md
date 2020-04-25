@@ -58,6 +58,19 @@ A [review] can have as many additional fields and [Fawkes] doesn't care much abo
 - [`rating`]() (Optional) - Number/Decimal
 
 ## Channel
+
+A [channel] is any source from where a bunch of user review's can be obtained. Most channels integrated into [Fawkes] have an API endpoint exposed through which data is fetched. The currently supported channel in [Fawkes] are:
+
+- [App. Store]
+- [Play Store]
+    - [Reviews: List API]
+- [Twitter]
+    - [Twitter Search API]
+- [Salesforce]
+- [Splunk]
+- Raw CSV files (No API required)
+- Raw JSON files (No API required)
+
 ## Sentiment
 ## Category
 ## Parsed Review
@@ -95,8 +108,17 @@ A [review] can have as many additional fields and [Fawkes] doesn't care much abo
 
 ## Kibana
 
-
-[review]: #review
 [Fawkes]: #
+[review]: #review
+[channel]: #channel
+
 
 [ISO Date Time Format]: https://en.wikipedia.org/wiki/ISO_8601
+[App. Store]: https://www.apple.com/ios/app-store
+[Play Store]: https://play.google.com/store
+[Twitter]: https://twitter.com
+[Salesforce]:https://www.salesforce.com
+[Splunk]: https://www.splunk.com/
+
+[Twitter Search API]: https://developer.twitter.com/en/docs/tweets/search/overview
+[Reviews: List API]: https://developers.google.com/android-publisher/api-ref/reviews/list
