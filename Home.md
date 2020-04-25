@@ -35,7 +35,7 @@
 
 ## Review
 
-Any piece of feedback that the customer leaves behind is what we call as a [review]. The most basic form of a [review] is a JSON object with a [`message`]() and a [`time-stamp`]()
+Any piece of feedback that the user leaves behind is what we call as a [review]. The most basic form of a [review] is a JSON object with a [`message`]() and a [`time-stamp`]()
 
 Below is an example of how a user [review] might look like. Here the field **content** is the [`message`]() and **updated** is the [`time-stamp`]()
 
@@ -72,6 +72,25 @@ A [channel] is any source from where a bunch of user review's can be obtained. M
 - Raw JSON files (No API required)
 
 ## Sentiment
+
+Sentiment of a [review] tells us what was the user emotion which is embedded in text. We use the popular Natural Language Processing library, [NLTK Vader] to do the sentiment analysis.
+
+Sentiment output returned looks like this:
+
+```json
+{
+    "neg": 0.0,
+    "neu": 0.928,
+    "pos": 0.072,
+    "compound": 0.4767
+}
+```
+
+The compound value tells us the overall sentiment.
+- Compound > 0 means Positive Review 😊
+- Compound < 0 means Negative Review 🙁
+- Compound = 0 means Neutral Review 😐
+
 ## Category
 ## Parsed Review
 ## Processed Review
@@ -111,7 +130,7 @@ A [channel] is any source from where a bunch of user review's can be obtained. M
 [Fawkes]: #
 [review]: #review
 [channel]: #channel
-
+[sentiment]: #sentiment
 
 [ISO Date Time Format]: https://en.wikipedia.org/wiki/ISO_8601
 [App. Store]: https://www.apple.com/ios/app-store
@@ -119,6 +138,8 @@ A [channel] is any source from where a bunch of user review's can be obtained. M
 [Twitter]: https://twitter.com
 [Salesforce]:https://www.salesforce.com
 [Splunk]: https://www.splunk.com/
+
+[NLTK Vader]: https://www.nltk.org/_modules/nltk/sentiment/vader.html
 
 [Twitter Search API]: https://developer.twitter.com/en/docs/tweets/search/overview
 [Reviews: List API]: https://developers.google.com/android-publisher/api-ref/reviews/list
