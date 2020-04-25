@@ -166,7 +166,7 @@ Top Level Configs are configurations for the entire application.
         <td>The list of email addresses to send the summary email.</td>
     <tr>
         <td><a href="#app-level-configs"><code>sendgrid-api-key</code></a></td>
-        <td>We use <a href="https://sendgrid.com/">Sendgrid</a> to send emails.</td>
+        <td>We use <a href="https://sendgrid.com/">Sendgrid</a> to send emails. The API key goes here.</td>
     </tr>
     <tr>
         <td><a href="#app-level-configs"><code>slackbot-run-interval</code></a></td>
@@ -192,6 +192,22 @@ Top Level Configs are configurations for the entire application.
 }
             </pre>
         </td>
+    </tr>
+    <tr>
+    <td>
+    </td>
+    <td>
+    <pre lang="json">
+        {
+            "category": {
+                "Notification": []
+            },
+            "keywords": {
+                "crash": ["@slack-user-name"]
+            }
+        }
+    </pre>
+    </td>
     </tr>
     <tr>
         <td><a href="#app-level-configs"><code>review-channels</code></a></td>
