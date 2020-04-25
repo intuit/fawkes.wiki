@@ -22,6 +22,7 @@
 - [Running Algorithms]()
     - [Sentiment Analysis]()
     - [Categorization]()
+    - [Summarization]()
 - [Storing Data]()
     - [Elastic Search]()
     - [S3]()
