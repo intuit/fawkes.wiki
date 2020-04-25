@@ -11,7 +11,7 @@
     - [Run algorithms]()
     - [Storing Data]()
     - [Data Viz]()
-- [Fawkes Config]
+- [Fawkes Config]()
     - Top Level Configs
     - Channel Related Configs
 - [Fetching Data]()
