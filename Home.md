@@ -5,7 +5,7 @@
     - [Category]()
     - [Parsed Review]()
     - [Processed Review]()
-- [[Fawkes] Pipeline]()
+- [Fawkes Pipeline]()
     - [Fetching Data]()
     - [Parsing Data]()
     - [Run algorithms]()
