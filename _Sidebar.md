@@ -1,4 +1,4 @@
-### Quickstart]()
+### Quickstart
 - [Terminologies]()
     - [Review]()
     - [Channel]()
