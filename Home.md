@@ -198,14 +198,14 @@ Top Level Configs are configurations for the entire application.
     </td>
     <td>
     <pre lang="json">
-        {
-            "category": {
-                "Notification": []
-            },
-            "keywords": {
-                "crash": ["@slack-user-name"]
-            }
-        }
+{
+  "category": {
+    "Notification": []
+  },
+  "keywords": {
+    "crash": ["@slack-user-name"]
+  }
+}
     </pre>
     </td>
     </tr>
