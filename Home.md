@@ -5,7 +5,7 @@
     - [Category]()
     - [Parsed Review]()
     - [Processed Review]()
-- [Fawkes Pipeline]()
+- [[Fawkes] Pipeline]()
     - [Fetching Data]()
     - [Parsing Data]()
     - [Run algorithms]()
@@ -31,7 +31,7 @@
 
 # Terminologies
 
-Fawkes is primarily designed around user reviews and the analysis on the user reviews. The terminologies therefore revolve around that. That being said, Fawkes can be used on any text based data set which require sentiment analysis, categorization or summarization.
+[Fawkes] is primarily designed around user reviews and the analysis on the user reviews. The terminologies therefore revolve around that. That being said, [Fawkes] can be used on any text based data set which require sentiment analysis, categorization or summarization.
 
 ## Review
 
@@ -48,13 +48,14 @@ Below is an example of how a user [review] might look like. Here the field **con
 }
 ```
 
-A [review] can have as many additional fields and Fawkes doesn't care much about them.
+A [review] can have as many additional fields and [Fawkes] doesn't care much about them.
 
 **NOTE:** The additional fields are however preserved throughout the life cycle of a [review] so that the data is not lost.
 
 - [`message`]() - Any string
 - [`time-stamp`]() - Any date-time or date object. Supported formats include:
     - [ISO Date Time Format]
+- [`rating`]() (Optional) - Number/Decimal
 
 ## Channel
 ## Sentiment
@@ -62,7 +63,7 @@ A [review] can have as many additional fields and Fawkes doesn't care much about
 ## Parsed Review
 ## Processed Review
 
-# Fawkes Pipeline
+# [Fawkes] Pipeline
 
 ## Fetching Data
 ## Parsing Data
@@ -95,5 +96,7 @@ A [review] can have as many additional fields and Fawkes doesn't care much about
 ## Kibana
 
 
-[ISO Date Time Format]: https://en.wikipedia.org/wiki/ISO_8601
 [review]: #review
+[Fawkes]: #
+
+[ISO Date Time Format]: https://en.wikipedia.org/wiki/ISO_8601
