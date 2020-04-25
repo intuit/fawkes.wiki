@@ -32,7 +32,7 @@
 
 ## Review
 ## Channel
-## Sentiment 🙂 😐 ☹️
+## Sentiment
 ## Category
 ## Parsed Review
 ## Processed Review
