@@ -12,8 +12,8 @@
     - [Storing Data]()
     - [Data Viz]()
 - [Fawkes Config]()
-    - Top Level Configs
-    - Channel Related Configs
+    - [Top Level Configs]()
+    - [Channel Related Configs]()
 - [Fetching Data]()
     - [Twitter]()
     - [App. Store]()
@@ -114,7 +114,91 @@ All the algorithms run only on the processed-data.
 
 # Fawkes Config
 
+[Fawkes] requires a configuration file to tell it about the different levers which can be configured. Below is the list of all configuration items.
+
 ## Top Level Configs
+
+Top Level Configs are configurations for the entire application.
+
+<table>
+    <tr>
+        <th>Config Key Name</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>app</code></a></td>
+        <td>App. Name</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>elastic-search-index</code></a></td>
+        <td>The elastic search index to upload data to.</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>lifetime-rating-elastic-search-index</code></a></td>
+        <td>The elastic search index to upload the lifetime ratings. It needs to uploaded to a different index because it does not follow the lifecycle of a normal REVIEW.</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>app-logo</code></a></td>
+        <td>The URL for the logo of the app.</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>email-time-span</code></a></td>
+        <td>The time filter in days to use for sending summary emails.</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>bug-feature-file</code></a></td>
+        <td>The file which contains the weight and keywords for categorizing the user feedback to bugs/features.</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>topic-keywords-file</code></a></td>
+        <td>The file which contains the weight and keywords for categorizing the user feedback to different categories.</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>algorithm-days-filter</code></a></td>
+        <td>The filter in days to apply to filter out the feedbacks. This will be applied while parsing, running algorithms etc.</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>email-subject-name</code></a></td>
+        <td>The subject name for the summary emails.</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>email-list</code></a></td>
+        <td>The list of email addresses to send the summary email.</td>
+    <tr>
+        <td><a href="#app-level-configs"><code>sendgrid-api-key</code></a></td>
+        <td>We use <a href="https://sendgrid.com/">Sendgrid</a> to send emails.</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>slackbot-run-interval</code></a></td>
+        <td>The time interval to filter the feedbacks to send to the slack channel.</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>slack-hook-url</code></a></td>
+        <td>The slack web-hook used to send the slack notifications.</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>slack-channel</code></a></td>
+        <td>The name of the slack channel</td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>jira</code></a></td>
+        <td>
+            <code class="language-json">
+                {
+                    "project-id": "project-id",
+                    "story-issue-type": "12",
+                    "bug-issue-type": "1",
+                    "base-url": "base-url"
+                }
+            </code>
+        </td>
+    </tr>
+    <tr>
+        <td><a href="#app-level-configs"><code>review-channels</code></a></td>
+        <td>List of channel configs.</td>
+    </tr>
+</table>
+
 ## Channel Related Configs
 
 # Fawkes Pipeline
