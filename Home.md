@@ -11,6 +11,9 @@
     - [Run algorithms]()
     - [Storing Data]()
     - [Data Viz]()
+- [Fawkes Config]
+    - Top Level Configs
+    - Channel Related Configs
 - [Fetching Data]()
     - [Twitter]()
     - [App. Store]()
@@ -25,6 +28,7 @@
 - [Storing Data]()
     - [Elastic Search]()
     - [S3]()
+    - [Slack]()
 - [Data Viz]()
     - [Kibana]()
 
@@ -107,6 +111,11 @@ After a review is parsed and converted to [`unified json`] its ready to be run t
 - Summarization
 
 All the algorithms run only on the processed-data.
+
+# Fawkes Config
+
+## Top Level Configs
+## Channel Related Configs
 
 # Fawkes Pipeline
 

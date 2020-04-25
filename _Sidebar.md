@@ -12,6 +12,9 @@
     - [Run algorithms]()
     - [Storing Data]()
     - [Data Viz]()
+- [Fawkes Config]
+    - Top Level Configs
+    - Channel Related Configs
 - [Fetching Data]()
     - [Twitter]()
     - [App. Store]()
@@ -26,5 +29,6 @@
 - [Storing Data]()
     - [Elastic Search]()
     - [S3]()
+    - [Slack]()
 - [Data Viz]()
     - [Kibana]()
