@@ -12,9 +12,9 @@
     - [Run algorithms]()
     - [Storing Data]()
     - [Data Viz]()
-- [Fawkes Config]
-    - Top Level Configs
-    - Channel Related Configs
+- [Fawkes Config]()
+    - [Top Level Configs]()
+    - [Channel Related Configs]()
 - [Fetching Data]()
     - [Twitter]()
     - [App. Store]()

@@ -196,6 +196,7 @@ Top Level Configs are configurations for the entire application.
     <tr>
     <td>
     </td>
+        slack-tags
     <td>
     <pre lang="json">
 {
