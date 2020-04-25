@@ -1,5 +1,4 @@
-### Quickstart
-- [Terminologies]()
+- [Terminologies](#terminologies)
     - [Review]()
     - [Channel]()
     - [Sentiment]()
