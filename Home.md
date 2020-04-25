@@ -63,7 +63,7 @@ A [review] can have as many additional fields and [Fawkes] doesn't care much abo
 ## Parsed Review
 ## Processed Review
 
-# [Fawkes] Pipeline
+# Fawkes Pipeline
 
 ## Fetching Data
 ## Parsing Data
