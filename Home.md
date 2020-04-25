@@ -35,7 +35,7 @@
 
 ## Review
 
-Any piece of feedback that the user leaves behind is what we call as a [review]. The most basic form of a [review] is a JSON object with a [`message`]() and a [`time-stamp`]()
+Any piece of feedback that the user leaves behind is what we call as a [review]. The most basic form of a [review] is a JSON object with a [`message`] and a [`time-stamp`]
 
 Below is an example of how a user [review] might look like. Here the field **content** is the [`message`]() and **updated** is the [`time-stamp`]()
 
@@ -97,9 +97,24 @@ A [review] can be classified/bucketed/grouped into different categories based on
 
 ## Parsed Review
 
-Fawkes starts with a [review] in the raw format and then goes through a series of transformations. The first step is to parse the user review and convert it to a single format.
+Fawkes starts with a [review] in the raw format and then goes through a series of transformations. The first step is to parse the user review and convert it to a single format ([`unified json`]).
 
-For eg. the a review becomes:
+## Processed Review
+
+After a review is parsed and converted to [`unified json`] its ready to be run through different algorithms like:
+- Sentiment analysis
+- Categorization
+- Summarization
+
+All the algorithms run only on the processed-data.
+
+# Fawkes Pipeline
+
+## Fetching Data
+
+## Parsing Data
+
+For eg. below a review gets parsed from:
 
 ```diff
 --- a/data/sample-mint-appstore-raw-feedback.json
@@ -110,28 +125,22 @@ For eg. the a review becomes:
 -        "updated": "2020-03-15 14:13:17",
 -        "rating": 5,
 -        "version": "7.1.0",
--        "content": "I just heard about this budgeting app. So I gave it a try. I am impressed thus far. However I still can\u00e2\u20ac\u2122t add all of my financial institutions so my budget is kind of skewed. But other that I can say I\u00e2\u20ac\u2122m more aware of my spending"
+-        "content": "I just heard about this budgeting app..."
 +        "app": "sample-mint",
 +        "timestamp": "2020/03/15 14:13:17",
-+        "message": "I just heard about this budgeting app. So I gave it a try. I am impressed thus far. However I still cant add all of my financial institutions so my budget is kind of skewed. But other that I can say Im more aware of my spending",
++        "message": "I just heard about this budgeting app...",
 +        "channel-type": "appstore",
 +        "properties": {
 +            "updated": "2020-03-15 14:13:17",
 +            "rating": 5,
 +            "version": "7.1.0",
-+            "content": "I just heard about this budgeting app. So I gave it a try. I am impressed thus far. However I still can\u00e2\u20ac\u2122t add all of my financial institutions so my budget is kind of skewed. But other that I can say I\u00e2\u20ac\u2122m more aware of my spending"
++            "content": "I just heard about this budgeting app..."
 +        },
-+        "hash-id": "bd488c4c04431bdd8fb7ddb5dcf84d7a8b0479e2"
++        "hash-id": "80fef64b36bd5e33df7686ab9e362bda04a646df"
      }
  ]
 ```
 
-## Processed Review
-
-# Fawkes Pipeline
-
-## Fetching Data
-## Parsing Data
 ## Run algorithms
 ## Storing Data
 ## Data Viz
@@ -164,6 +173,10 @@ For eg. the a review becomes:
 [review]: #review
 [channel]: #channel
 [sentiment]: #sentiment
+
+[`unified json`]: #
+[`message`]: #
+[`time-stamp`]: #
 
 [ISO Date Time Format]: https://en.wikipedia.org/wiki/ISO_8601
 [App. Store]: https://www.apple.com/ios/app-store
