@@ -194,9 +194,7 @@ Top Level Configs are configurations for the entire application.
         </td>
     </tr>
     <tr>
-    <td>
-    </td>
-        slack-tags
+    <td><a href="#app-level-configs"><code>slack-tags</code></a></td>
     <td>
     <pre lang="json">
 {
