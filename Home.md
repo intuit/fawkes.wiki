@@ -126,62 +126,62 @@ Top Level Configs are configurations for the entire application.
         <th>Description</th>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>app</code></a></td>
+        <td><a href="#top-level-configs"><code>app</code></a></td>
         <td>App. Name</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>elastic-search-index</code></a></td>
+        <td><a href="#top-level-configs"><code>elastic-search-index</code></a></td>
         <td>The elastic search index to upload data to.</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>lifetime-rating-elastic-search-index</code></a></td>
+        <td><a href="#top-level-configs"><code>lifetime-rating-elastic-search-index</code></a></td>
         <td>The elastic search index to upload the lifetime ratings. It needs to uploaded to a different index because it does not follow the lifecycle of a normal REVIEW.</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>app-logo</code></a></td>
+        <td><a href="#top-level-configs"><code>app-logo</code></a></td>
         <td>The URL for the logo of the app.</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>email-time-span</code></a></td>
+        <td><a href="#top-level-configs"><code>email-time-span</code></a></td>
         <td>The time filter in days to use for sending summary emails.</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>bug-feature-file</code></a></td>
+        <td><a href="#top-level-configs"><code>bug-feature-file</code></a></td>
         <td>The file which contains the weight and keywords for categorizing the user feedback to bugs/features.</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>topic-keywords-file</code></a></td>
+        <td><a href="#top-level-configs"><code>topic-keywords-file</code></a></td>
         <td>The file which contains the weight and keywords for categorizing the user feedback to different categories.</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>algorithm-days-filter</code></a></td>
+        <td><a href="#top-level-configs"><code>algorithm-days-filter</code></a></td>
         <td>The filter in days to apply to filter out the feedbacks. This will be applied while parsing, running algorithms etc.</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>email-subject-name</code></a></td>
+        <td><a href="#top-level-configs"><code>email-subject-name</code></a></td>
         <td>The subject name for the summary emails.</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>email-list</code></a></td>
+        <td><a href="#top-level-configs"><code>email-list</code></a></td>
         <td>The list of email addresses to send the summary email.</td>
     <tr>
-        <td><a href="#app-level-configs"><code>sendgrid-api-key</code></a></td>
+        <td><a href="#top-level-configs"><code>sendgrid-api-key</code></a></td>
         <td>We use <a href="https://sendgrid.com/">Sendgrid</a> to send emails. The API key goes here.</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>slackbot-run-interval</code></a></td>
+        <td><a href="#top-level-configs"><code>slackbot-run-interval</code></a></td>
         <td>The time interval to filter the feedbacks to send to the slack channel.</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>slack-hook-url</code></a></td>
+        <td><a href="#top-level-configs"><code>slack-hook-url</code></a></td>
         <td>The slack web-hook used to send the slack notifications.</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>slack-channel</code></a></td>
+        <td><a href="#top-level-configs"><code>slack-channel</code></a></td>
         <td>The name of the slack channel</td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>jira</code></a></td>
+        <td><a href="#top-level-configs"><code>jira</code></a></td>
         <td>
             <pre lang="json">
 {
@@ -194,35 +194,165 @@ Top Level Configs are configurations for the entire application.
         </td>
     </tr>
     <tr>
-    <td><a href="#app-level-configs"><code>slack-tags</code></a></td>
+    <td><a href="#top-level-configs"><code>slack-tags</code></a></td>
     <td>
     <pre lang="json">
 {
   "category": {
-    "Notification": []
+    "Notification": ["@slack-user-name-1", "@slack-user-name-2"]
   },
   "keywords": {
-    "crash": ["@slack-user-name"]
+    "crash": ["@slack-user-name-2"]
   }
 }
     </pre>
     </td>
     </tr>
     <tr>
-        <td><a href="#app-level-configs"><code>review-channels</code></a></td>
+        <td><a href="#top-level-configs"><code>review-channels</code></a></td>
         <td>List of channel configs.</td>
     </tr>
 </table>
 
 ## Channel Related Configs
 
+There are a number of [channel]'s that can be added to [Fawkes]. Refer to those in the [channel] section. Each [channel] has a specific set of configuration that it needs and they are specified in [this section](#fetching-data)
+
 # Fawkes Pipeline
 
 ## Fetching Data
 
+In this section we will walkthrough on how to add different data sources to [Fawkes]. Each data source is specified by a JSON configuration object and has properties specific to the [channel] that we are fetching the [review] from.
+
+There are some common configuration keys applicable for every channel. Those are listed below:
+
+<table>
+    <tr>
+        <th>Config Key Name</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>
+            <a href="#fetching-data">
+                <code>
+                    message-key
+                </code>
+            </a>
+        </td>
+        <td>The key in which the user review is present</td>
+    </tr>
+    <tr>
+        <td>
+            <a href="#fetching-data">
+                <code>
+                    timestamp-key
+                </code>
+            </a>
+        </td>
+        <td>The key in which timestamp is present</td>
+    </tr>
+    <tr>
+        <td>
+            <a href="#fetching-data">
+                <code>
+                    channel-type
+                </code>
+            </a>
+        </td>
+        <td>The type of the channel</td>
+    </tr>
+    <tr>
+        <td>
+            <a href="#fetching-data">
+                <code>
+                    channel-name
+                </code>
+            </a>
+        </td>
+        <td>A friendly name for the channel</td>
+    </tr>
+    <tr>
+        <td>
+            <a href="#fetching-data">
+                <code>
+                    timezone
+                </code>
+            </a>
+        </td>
+        <td>The timezone for the timestamp</td>
+    </tr>
+    <tr>
+        <td>
+            <a href="#fetching-data">
+                <code>
+                    file-type
+                </code>
+            </a>
+        </td>
+        <td>Can be either csv or json</td>
+    </tr>
+    <tr>
+        <td>
+            <a href="#fetching-data">
+                <code>
+                    weekly-summary
+                </code>
+            </a>
+        </td>
+        <td>Whether the reviews from the channel should be present in the weekly summary</td>
+    </tr>
+    <tr>
+        <td>
+            <a href="#fetching-data">
+                <code>
+                    is-channel-enabled
+                </code>
+            </a>
+        </td>
+        <td>Whether the channel is enabled for fetching, parsing etc.</td>
+    </tr>
+</table>
+
+### Twitter
+
+- Create a developer account in [Twitter]: https://developer.twitter.com/en/apply-for-access
+- After creating the account you will get 4 things:
+    - consumer-key
+    - consumer-secret
+    - access-token-key
+    - access-token-secret
+
+Add the above items to the configuration JSON.
+
+The [Twitter] configuration file looks something like this:
+
+```json
+{
+  "channel-type": "twitter",
+  "channel-name": "twitter",
+  "file-type": "json",
+  "is-channel-enabled": true,
+  "weekly-summary": true,
+  "timestamp-key": "created_at",
+  "timezone": "UTC",
+  "message-key": "text",
+  "consumer-key": "FAWKES_ENV_TWITTER_CONSUMER_KEY",
+  "consumer-secret": "FAWKES_ENV_TWITTER_CONSUMER_SECRET",
+  "access-token-key": "FAWKES_ENV_TWITTER_ACCESS_TOKEN_KEY",
+  "access-token-secret": "FAWKES_ENV_TWITTER_ACCESS_TOKEN_SECRET",
+  "twitter-handle-list": ["mint"],
+  "twitter-handle-blacklist": ["@some-twitter-handle"]
+}
+```
+
+### App. Store
+### Play Store
+### Google Sheets
+### Salesforce
+
 ## Parsing Data
 
-For eg. below a review gets parsed from:
+See the `diff` to understand what happens in the parsing step:
 
 ```diff
 --- a/data/sample-mint-appstore-raw-feedback.json
@@ -249,17 +379,16 @@ For eg. below a review gets parsed from:
  ]
 ```
 
+
+Things to note:
+- [`message`] and [`time-stamp`] have been added. This is the most important thing.
+- Since the review came from [App. Store], the [`channel-type`] key has been added
+- A unique hash of (message + timestamp) has been added
+
+
 ## Run algorithms
 ## Storing Data
 ## Data Viz
-
-# Fetching Data
-
-## Twitter
-## App. Store
-## Play Store
-## Google Sheets
-## Salesforce
 
 # Parsing Data
 
@@ -285,6 +414,7 @@ For eg. below a review gets parsed from:
 [`unified json`]: #
 [`message`]: #
 [`time-stamp`]: #
+[`channel-type`]: #
 
 [ISO Date Time Format]: https://en.wikipedia.org/wiki/ISO_8601
 [App. Store]: https://www.apple.com/ios/app-store
