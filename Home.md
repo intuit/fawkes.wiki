@@ -390,7 +390,10 @@ Work in Progress!
 
 ## Parsing Data
 
-See the `diff` to understand what happens in the parsing step:
+Parsing converts the raw data to a single format consumed by all further steps. We call it [`unified json`]. See the below `diff` to understand what happens in the parsing step:
+
+- [data/sample-mint-appstore-raw-feedback.json](https://github.com/intuit/fawkes/blob/master/data/sample-mint-appstore-raw-feedback.json) is the raw data
+- [processed-data/sample-mint-parsed-integrated-review.json](#parsing-data) is the parsed output
 
 ```diff
 --- a/data/sample-mint-appstore-raw-feedback.json
