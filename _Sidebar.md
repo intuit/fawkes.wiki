@@ -15,3 +15,4 @@
     - [Run algorithms]()
     - [Storing Data]()
     - [Data Viz]()
+- [Glossary]()

@@ -14,6 +14,7 @@
     - [Run algorithms]()
     - [Storing Data]()
     - [Data Viz]()
+- [Glossary]()
 
 # Terminologies
 
@@ -462,10 +463,27 @@ See the below diff to understand what happens in the algorithms step:
 Things to note:
 - [sentiment] has been added
 - [category] has been added
+    - The score of the [review] against each category also is present
 - The [review] has been classified as a bug/feature/user-experience
 
+### Configuring Categorization
+
+Work in Progress!
+
 ## Storing Data
+
+After parsing and running algorithms, all the data is pushed to [Elastic Search] for advanced searching and indexing capabilities.
+
 ## Data Viz
+
+For visualizing and running queries on the data we use [Kibana].
+
+- For easier onboarding of [Fawkes] we are working a pre-built dashboard that you can import
+    - Issue: https://github.com/intuit/fawkes/issues/7
+- We are also working on creating a live dashboard with sample data
+    - Issue: https://github.com/intuit/fawkes/issues/6
+
+# Glossary
 
 [Fawkes]: #
 [review]: #review
@@ -486,6 +504,8 @@ Things to note:
 [Salesforce]:https://www.salesforce.com
 [Splunk]: https://www.splunk.com/
 [Google Sheets]: https://www.google.com/sheets/about/
+[Elastic Search]: https://www.elastic.co/enterprise-search
+[Kibana]: https://www.elastic.co/kibana
 
 [NLTK Vader]: https://www.nltk.org/_modules/nltk/sentiment/vader.html
 
