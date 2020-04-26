@@ -330,6 +330,29 @@ The [Twitter] configuration file looks something like this:
 ```
 
 ### App. Store
+
+Onboarding to [App. Store] is super simple and require only the App. Id in the [App. Store].
+
+- Add your App. Id to the [`app-id`] field
+- Change the country as applicable
+
+The configuration for [App. Store] looks something like this:
+
+```json
+{
+  "channel-type": "ios",
+  "channel-name": "appstore",
+  "file-type": "json",
+  "is-channel-enabled": true,
+  "weekly-summary": true,
+  "timestamp-key": "updated",
+  "timezone": "UTC",
+  "message-key": "content",
+  "app-id": "300238550",
+  "country": "us"
+}
+```
+
 ### Play Store
 ### Google Sheets
 ### Salesforce
