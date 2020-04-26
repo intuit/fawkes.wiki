@@ -1,20 +1,20 @@
-- [Terminologies]()
-    - [Review]()
-    - [Channel]()
-    - [Sentiment]()
-    - [Category]()
-    - [Parsed Review]()
-    - [Processed Review]()
-- [Fawkes Config]()
-    - [Top Level Configs]()
-    - [Channel Related Configs]()
-- [Fawkes Pipeline]()
-    - [Fetching Data]()
-    - [Parsing Data]()
-    - [Run algorithms]()
-    - [Storing Data]()
-    - [Data Viz]()
-- [Glossary]()
+- [Terminologies](#terminologies)
+    - [Review](#review)
+    - [Channel](#channel)
+    - [Sentiment](#sentiment)
+    - [Category](#category)
+    - [Parsed Review](#parsed-review)
+    - [Processed Review](#processed-review)
+- [Fawkes Config](#fawkes-config)
+    - [Top Level Configs](#top-level-configs)
+    - [Channel Related Configs](#channel-related-configs)
+- [Fawkes Pipeline](#fawkes-pipeline)
+    - [Fetching Data](#fetching-data)
+    - [Parsing Data](#parsing-data)
+    - [Run algorithms](#run-algorithms)
+    - [Storing Data](#storing-data)
+    - [Data Viz](#data-viz)
+- [Glossary](#glossary)
 
 # Terminologies
 
@@ -491,11 +491,11 @@ For visualizing and running queries on the data we use [Kibana].
 [sentiment]: #sentiment
 [category]: #category
 
-[`unified json`]: #
-[`message`]: #
-[`time-stamp`]: #
-[`channel-type`]: #
-[`app-id`]: #
+[`unified json`]: #glossary
+[`message`]: #glossary
+[`time-stamp`]: #glossary
+[`channel-type`]: #glossary
+[`app-id`]: #glossary
 
 [ISO Date Time Format]: https://en.wikipedia.org/wiki/ISO_8601
 [App. Store]: https://www.apple.com/ios/app-store
