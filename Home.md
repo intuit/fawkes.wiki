@@ -92,7 +92,7 @@ After a review is parsed and converted to [`unified json`] its ready to be run t
 - Categorization
 - Summarization
 
-All the algorithms run only on the processed-data.
+All the algorithms run only on the parsed-data.
 
 # Fawkes Config
 
@@ -354,7 +354,37 @@ The configuration for [App. Store] looks something like this:
 ```
 
 ### Play Store
+
+Work in Progress!
+
 ### Google Sheets
+
+- We fetch the google sheets given spreadsheet id and sheet id and then dump it into CSV
+- Extract the `spreadsheetId` and the `sheet_id` from the URL
+    - https://docs.google.com/spreadsheets/d/spreadsheetId/edit#gid=sheet_id
+- Enable google drive API and Google Sheets API in google developer console. Check these APIs in OAuth consent screen
+    - This will enable you to download a `client-secrets.json` file
+    - Download and store it for future use. Specify the path in the `path-to-client-secrets` key in the config
+
+The configuration for [Google Sheets] looks something like this:
+
+```json
+{
+  "channel-type": "spreadsheet",
+  "channel-name": "web",
+  "file-type": "csv",
+  "is-channel-enabled": true,
+  "weekly-summary": true,
+  "timestamp-key": "Timestamp",
+  "timezone": "US/Pacific",
+  "message-key": "Feedback",
+  "spreadsheet-id": "1Y-s6n5ESsa1s2U8mcPtYy2Z6NvtRIQoHkFDwTB87M7M",
+  "sheet-id": 604183646,
+  "path-to-client-secrets": "app/client-secrets.json",
+}
+```
+
+
 ### Salesforce
 
 ## Parsing Data
@@ -386,7 +416,6 @@ See the `diff` to understand what happens in the parsing step:
  ]
 ```
 
-
 Things to note:
 - [`message`] and [`time-stamp`] have been added. This is the most important thing.
 - Since the review came from [App. Store], the [`channel-type`] key has been added
@@ -406,6 +435,7 @@ Things to note:
 [`message`]: #
 [`time-stamp`]: #
 [`channel-type`]: #
+[`app-id`]: #
 
 [ISO Date Time Format]: https://en.wikipedia.org/wiki/ISO_8601
 [App. Store]: https://www.apple.com/ios/app-store
@@ -413,6 +443,7 @@ Things to note:
 [Twitter]: https://twitter.com
 [Salesforce]:https://www.salesforce.com
 [Splunk]: https://www.splunk.com/
+[Google Sheets]: https://www.google.com/sheets/about/
 
 [NLTK Vader]: https://www.nltk.org/_modules/nltk/sentiment/vader.html
 
