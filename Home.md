@@ -98,6 +98,8 @@ All the algorithms run only on the processed-data.
 
 [Fawkes] requires a configuration file to tell it about the different levers which can be configured. Below is the list of all configuration items.
 
+**Kindly look at the [Sample Mint Config File](https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json)**
+
 ## Top Level Configs
 
 Top Level Configs are configurations for the entire application.
@@ -318,10 +320,10 @@ The [Twitter] configuration file looks something like this:
   "timestamp-key": "created_at",
   "timezone": "UTC",
   "message-key": "text",
-  "consumer-key": "FAWKES_ENV_TWITTER_CONSUMER_KEY",
-  "consumer-secret": "FAWKES_ENV_TWITTER_CONSUMER_SECRET",
-  "access-token-key": "FAWKES_ENV_TWITTER_ACCESS_TOKEN_KEY",
-  "access-token-secret": "FAWKES_ENV_TWITTER_ACCESS_TOKEN_SECRET",
+  "consumer-key": "",
+  "consumer-secret": "",
+  "access-token-key": "",
+  "access-token-secret": "",
   "twitter-handle-list": ["mint"],
   "twitter-handle-blacklist": ["@some-twitter-handle"]
 }
