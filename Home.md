@@ -438,8 +438,6 @@ See the below diff to understand what happens in the algorithms step:
 --- a/processed-data/sample-mint-parsed-integrated-review.json
 +++ b/processed-data/sample-mint-processed-integrated-review.json
 @@ -10,6 +10,25 @@
--        "hash-id": "80fef64b36bd5e33df7686ab9e362bda04a646df"
-+        "hash-id": "bd488c4c04431bdd8fb7ddb5dcf84d7a8b0479e2",
 +        "derived-insight": {
 +            "sentiment": {
 +                "neg": 0.0,
