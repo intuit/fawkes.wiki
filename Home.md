@@ -427,6 +427,48 @@ Things to note:
 
 
 ## Run algorithms
+
+Post Parsing, one can run a number of algorithms in Fawkes. The 2 which run by default are:
+- Sentiment Analysis
+- Categorization
+
+See the below diff to understand what happens in the algorithms step:
+
+```diff
+--- a/processed-data/sample-mint-parsed-integrated-review.json
++++ b/processed-data/sample-mint-processed-integrated-review.json
+@@ -10,6 +10,25 @@
+             "version": "7.1.0",
+             "content": "I just heard about this budgeting app. So I gave it a try..."
+         },
+-        "hash-id": "80fef64b36bd5e33df7686ab9e362bda04a646df"
++        "hash-id": "bd488c4c04431bdd8fb7ddb5dcf84d7a8b0479e2",
++        "derived-insight": {
++            "sentiment": {
++                "neg": 0.0,
++                "neu": 0.928,
++                "pos": 0.072,
++                "compound": 0.4767
++            },
++            "extra-properties": {
++                "category-scores": {
++                    "User Experience": 0,
++                    "sign-in/sign-up": 0,
++                    "Notification": 0,
++                    "Application": 1,
++                    "ads": 0
++                },
++                "bug-feature": "feature"
++            },
++            "category": "Application"
++        }
+```
+
+Things to note:
+- [sentiment] has been added
+- [category] has been added
+- The [review] has been classified as a bug/feature/user-experience
+
 ## Storing Data
 ## Data Viz
 
@@ -434,6 +476,7 @@ Things to note:
 [review]: #review
 [channel]: #channel
 [sentiment]: #sentiment
+[category]: #category
 
 [`unified json`]: #
 [`message`]: #
