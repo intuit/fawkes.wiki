@@ -15,4 +15,5 @@
     - [Run algorithms](#run-algorithms)
     - [Storing Data](#storing-data)
     - [Data Viz](#data-viz)
+- [CircleCI Integration]()
 - [Glossary](#glossary)
