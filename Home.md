@@ -469,7 +469,13 @@ Things to note:
 
 ### Configuring Categorization
 
-Work in Progress!
+Fawkes provides categorization in 2 variants.
+- [Text Match]
+- [Deep Learning based Classification]
+
+#### Text Match
+
+#### Deep Learning based Classification
 
 ## Storing Data
 
@@ -483,6 +489,8 @@ For visualizing and running queries on the data we use [Kibana].
     - Issue: https://github.com/intuit/fawkes/issues/7
 - We are also working on creating a live dashboard with sample data
     - Issue: https://github.com/intuit/fawkes/issues/6
+
+# CircleCI Integration
 
 # Glossary
 
