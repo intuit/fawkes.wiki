@@ -380,8 +380,8 @@ The configuration for [Google Sheets] looks something like this:
   "timestamp-key": "Timestamp",
   "timezone": "US/Pacific",
   "message-key": "Feedback",
-  "spreadsheet-id": "1Y-s6n5ESsa1s2U8mcPtYy2Z6NvtRIQoHkFDwTB87M7M",
-  "sheet-id": 604183646,
+  "spreadsheet-id": "abcdefgh",
+  "sheet-id": 123456789,
   "path-to-client-secrets": "app/client-secrets.json",
 }
 ```
