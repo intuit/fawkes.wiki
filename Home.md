@@ -132,6 +132,10 @@ Top Level Configs are configurations for the entire application.
         <td>The time filter in days to use for sending summary emails.</td>
     </tr>
     <tr>
+        <td><a href="#top-level-configs"><code>categorization-algorithm</code></a></td>
+        <td>The categorization algorithm to use. Can be `text-match` for [Text Match] or `lstm-classifier` for [Deep Learning based Classification].</td>
+    </tr>
+    <tr>
         <td><a href="#top-level-configs"><code>bug-feature-file</code></a></td>
         <td>The file which contains the weight and keywords for categorizing the user feedback to bugs/features.</td>
     </tr>
@@ -193,6 +197,10 @@ Top Level Configs are configurations for the entire application.
 }
     </pre>
     </td>
+    </tr>
+    <tr>
+        <td><a href="#top-level-configs"><code>env-keys</code></a></td>
+        <td>List of values to take from the environment variables. This will find and replace these keys in the configs with the values preesent in the corresponding environment variables.</td>
     </tr>
     <tr>
         <td><a href="#top-level-configs"><code>review-channels</code></a></td>
@@ -475,7 +483,22 @@ Fawkes provides categorization in 2 variants.
 
 #### Text Match
 
+[Text Match] uses keywords to determine which [review] gets categorized into which [category]. See the [app-keywords.json] of how a keywords file looks like for a generic application.
+
+- Add your own categories and their related keywords
+- Add the file name to the [`topic-keywords-file`](https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json#L10) in [app-keywords.json]
+- Run the script [src/algorithms/text_match/generate_keywords_weights.py](https://github.com/intuit/fawkes/blob/master/src/algorithms/text_match/generate_keywords_weights.py)
+- It will generate the [app/sample-mint-keywords-with-weight.json](https://github.com/intuit/fawkes/blob/master/app/sample-mint-keywords-with-weight.json) which has the weight associated with each of the keywords for each category
+
+Now you are ready to have your reviews to your custom categories.
+
 #### Deep Learning based Classification
+
+The problem with user reviews is that its incredibly difficult to get labelled data. [Text Match] is an easy way to generate labelled data. Once we have enough labelled data, we can use [src/algorithms/lstm_classifier/lstm_classifier.py](https://github.com/intuit/fawkes/blob/master/src/algorithms/lstm_classifier/lstm_classifier.py)
+
+The module `lstm_classifier.py` can be used to train data using the LSTM's. Use [this blog](https://towardsdatascience.com/multi-class-text-classification-with-lstm-using-tensorflow-2-0-d88627c10a35) as a reference.
+
+To use the trained models from the above step, modify the `categorization-algorithm` in the config file.
 
 ## Storing Data
 
@@ -519,6 +542,7 @@ For visualizing and running queries on the data we use [Kibana].
 [Kibana]: https://www.elastic.co/kibana
 
 [NLTK Vader]: https://www.nltk.org/_modules/nltk/sentiment/vader.html
-
 [Twitter Search API]: https://developer.twitter.com/en/docs/tweets/search/overview
 [Reviews: List API]: https://developers.google.com/android-publisher/api-ref/reviews/list
+
+[app-keywords.json]: https://github.com/intuit/fawkes/blob/master/app/app-keywords.json
