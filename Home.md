@@ -499,6 +499,8 @@ For visualizing and running queries on the data we use [Kibana].
 [channel]: #channel
 [sentiment]: #sentiment
 [category]: #category
+[Text Match]: #text-match
+[Deep Learning based Classification]: #deep-learning-based-classification
 
 [`unified json`]: #glossary
 [`message`]: #glossary
