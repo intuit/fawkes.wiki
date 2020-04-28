@@ -133,7 +133,7 @@ Top Level Configs are configurations for the entire application.
     </tr>
     <tr>
         <td><a href="#top-level-configs"><code>categorization-algorithm</code></a></td>
-        <td>The categorization algorithm to use. Can be `text-match` for [Text Match] or `lstm-classifier` for [Deep Learning based Classification].</td>
+        <td>The categorization algorithm to use. Can be "text-match" for Text Match or "lstm-classifier" for Deep Learning based Classification.</td>
     </tr>
     <tr>
         <td><a href="#top-level-configs"><code>bug-feature-file</code></a></td>
