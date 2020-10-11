@@ -17,6 +17,25 @@
 - [CircleCI Integration]()
 - [Glossary](#glossary)
 
+# Development Setup
+
+- Install [python] (version >=3.7)
+  - Use [pyenv] to manage versions of python
+- Clone the fawkes repository and change your current directory to the root of the repository
+- Create a [virtual environment] with python
+  - [`python -m venv .`](#)
+- Activate the virtual environment
+  - [`./bin/activate`](#)
+- After [virtual environment] has been activated, install the required packages.
+  - [`python -m pip install -r requirements.txt`](#)
+
+# Running the code
+- For running all the code, a [cli.py] has been exposed. All available actions in fawkes are exposed via the [cli.py].
+- To see all the available commands:
+  - [`python fawkes/cli/cli.py -h`](#)
+- Example of parsing the already fetched user reviews.
+  - [`python fawkes/cli/cli.py parse`](#)
+
 # Terminologies
 
 [Fawkes] is primarily designed around user reviews and the analysis on the user reviews. The terminologies therefore revolve around that. That being said, [Fawkes] can be used on any text based data set which require sentiment analysis, categorization or summarization.
@@ -245,6 +264,8 @@ For visualizing and running queries on the data we use [Kibana].
 [`channel_type`]: #glossary
 [`app_id`]: #glossary
 
+[cli.py]: https://github.com/intuit/fawkes/blob/master/fawkes/cli/cli.py
+
 [ISO Date Time Format]: https://en.wikipedia.org/wiki/ISO_8601
 [App. Store]: https://www.apple.com/ios/app-store
 [Play Store]: https://play.google.com/store
@@ -258,5 +279,8 @@ For visualizing and running queries on the data we use [Kibana].
 [NLTK Vader]: https://www.nltk.org/_modules/nltk/sentiment/vader.html
 [Twitter Search API]: https://developer.twitter.com/en/docs/tweets/search/overview
 [Reviews: List API]: https://developers.google.com/android-publisher/api-ref/reviews/list
+[pyenv]: https://github.com/pyenv/pyenv
+[virtual environment]: https://docs.python.org/3/tutorial/venv.html
+[python]: https://docs.python.org/3/index.html
 
 [app-keywords.json]: https://github.com/intuit/fawkes/blob/master/app/app-keywords.json
