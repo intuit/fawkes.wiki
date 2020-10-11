@@ -276,7 +276,7 @@ For visualizing and running queries on the data we use [Kibana].
 
 [Fawkes]: #
 [review]: #review
-[`Review`]: #
+[`Review`]: https://github.com/intuit/fawkes/blob/master/fawkes/review/review.py
 [channel]: #channel
 [sentiment]: #sentiment
 [category]: #category
