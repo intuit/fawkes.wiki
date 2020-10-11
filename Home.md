@@ -121,7 +121,7 @@ All the algorithms run only on the parsed-data.
 
 [Fawkes] requires a configuration file to tell it about the different levers which can be configured. Below is the list of all configuration items.
 
-**Kindly look at the [Sample Mint Config File](https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json)**
+Kindly look at the [`Sample Mint Config File`]
 
 # Fawkes Pipeline
 
@@ -139,8 +139,8 @@ python fawkes/cli/cli.py parse
 
 Parsing converts the raw data to a single format consumed by all further steps. We call it [`Review`]. See the below `diff` to understand what happens in the parsing step:
 
-- [data/raw_data/sample-mint/appstore-raw-feedback.json](https://github.com/intuit/fawkes/blob/master/data/raw_data/sample-mint/appstore-raw-feedback.json) is the raw data
-- [data/parsed_data/sample-mint/parsed-user-feedback.json](https://github.com/intuit/fawkes/blob/master/data/parsed_data/sample-mint/parsed-user-feedback.json) is the parsed output
+- [`data/raw_data/sample-mint/appstore-raw-feedback.json`] is the raw data
+- [`data/parsed_data/sample-mint/parsed-user-feedback.json`] is the parsed output
 
 ```diff
 --- a/data/raw_data/sample-mint/appstore-raw-feedback.json
@@ -234,10 +234,10 @@ Fawkes provides categorization in 2 variants.
 
 #### Text Match
 
-[Text Match] uses keywords to determine which [review] gets categorized into which [category]. See the [app-keywords.json] of how a keywords file looks like for a generic application.
+[Text Match] uses keywords to determine which [review] gets categorized into which [category]. See the [`category-keywords.json`] of how a keywords file looks like for a generic application.
 
 - Add your own categories and their related keywords
-- Add the file name to the [`algorithm_config.category_keywords_file`](https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json#L45)
+- Add the file name to the [`algorithm_config.category_keywords_file`]
 - Run the script:
 ```bash
 python fawkes/cli/cli.py generate.text_match.keywords
@@ -248,11 +248,11 @@ Now you are ready to have your reviews to your custom categories.
 
 #### Deep Learning based Classification
 
-The problem with user reviews is that its incredibly difficult to get labelled data. [Text Match] is an easy way to generate labelled data. Once we have enough labelled data, we can use [fawkes/algorithms/categorisation/lstm/trainer.py](https://github.com/intuit/fawkes/blob/master/fawkes/algorithms/categorisation/lstm/trainer.py)
+The problem with user reviews is that its incredibly difficult to get labelled data. [Text Match] is an easy way to generate labelled data. Once we have enough labelled data, we can use [fawkes/algorithms/categorisation/lstm/trainer.py]
 
-The module `lstm_classifier.py` can be used to train data using the LSTM's. Use [this blog](https://towardsdatascience.com/multi-class-text-classification-with-lstm-using-tensorflow-2-0-d88627c10a35) as a reference.
+The module lstm_classifier can be used to train data using the LSTM's. Use [multi-class-text-classification-with-lstm-using-tensorflow] as a reference.
 
-To use the trained models from the above step, modify the [`algorithm_config.categorization_algorithm`](https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json#L41) in the config file.
+To use the trained models from the above step, modify the [`algorithm_config.categorization_algorithm`] in the config file.
 
 ## Storing Data
 ```bash
@@ -306,5 +306,14 @@ For visualizing and running queries on the data we use [Kibana].
 [pyenv]: https://github.com/pyenv/pyenv
 [virtual environment]: https://docs.python.org/3/tutorial/venv.html
 [python]: https://docs.python.org/3/index.html
+[multi-class-text-classification-with-lstm-using-tensorflow]: https://towardsdatascience.com/multi-class-text-classification-with-lstm-using-tensorflow-2-0-d88627c10a35
 
-[app-keywords.json]: https://github.com/intuit/fawkes/blob/master/app/app-keywords.json
+[`data/raw_data/sample-mint/appstore-raw-feedback.json`]: https://github.com/intuit/fawkes/blob/master/data/raw_data/sample-mint/appstore-raw-feedback.json
+[`data/parsed_data/sample-mint/parsed-user-feedback.json`]: https://github.com/intuit/fawkes/blob/master/data/parsed_data/sample-mint/parsed-user-feedback.json
+
+[`Sample Mint Config File`]: https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json
+[`algorithm_config.categorization_algorithm`]: https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json#L41
+[`algorithm_config.category_keywords_file`]: https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json#L45
+[`category-keywords.json`]: https://github.com/intuit/fawkes/blob/master/app/category-keywords.json
+
+[fawkes/algorithms/categorisation/lstm/trainer.py]: https://github.com/intuit/fawkes/blob/master/fawkes/algorithms/categorisation/lstm/trainer.py
