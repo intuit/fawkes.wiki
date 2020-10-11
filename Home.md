@@ -1,3 +1,5 @@
+- [Development Setup](#development-setup)
+- [Running the code](#running-the-code)
 - [Terminologies](#terminologies)
     - [Review](#review)
     - [Channel](#channel)
@@ -23,18 +25,18 @@
   - Use [pyenv] to manage versions of python
 - Clone the fawkes repository and change your current directory to the root of the repository
 - Create a [virtual environment] with python
-  - [`python -m venv .`](#)
+  - [`python -m venv .`](#development-setup)
 - Activate the virtual environment
-  - [`./bin/activate`](#)
+  - [`./bin/activate`](#development-setup)
 - After [virtual environment] has been activated, install the required packages.
-  - [`python -m pip install -r requirements.txt`](#)
+  - [`python -m pip install -r requirements.txt`](#development-setup)
 
 # Running the code
 - For running all the code, a [cli.py] has been exposed. All available actions in fawkes are exposed via the [cli.py].
 - To see all the available commands:
-  - [`python fawkes/cli/cli.py -h`](#)
+  - [`python fawkes/cli/cli.py -h`](#running-the-code)
 - Example of parsing the already fetched user reviews.
-  - [`python fawkes/cli/cli.py parse`](#)
+  - [`python fawkes/cli/cli.py parse`](#running-the-code)
 
 # Terminologies
 
@@ -121,12 +123,24 @@ All the algorithms run only on the parsed-data.
 
 **Kindly look at the [Sample Mint Config File](https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json)**
 
+# Fawkes Pipeline
+
+## Fetching Data
+
+```bash
+python fawkes/cli/cli.py fetch
+```
+
 ## Parsing Data
+
+```bash
+python fawkes/cli/cli.py parse
+```
 
 Parsing converts the raw data to a single format consumed by all further steps. We call it [`Review`]. See the below `diff` to understand what happens in the parsing step:
 
-- [data/sample-mint-appstore-raw-feedback.json](https://github.com/intuit/fawkes/blob/master/data/sample-mint-appstore-raw-feedback.json) is the raw data
-- [processed-data/sample-mint-parsed-integrated-review.json](#parsing-data) is the parsed output
+- [data/raw_data/sample-mint/appstore-raw-feedback.json](https://github.com/intuit/fawkes/blob/master/data/raw_data/sample-mint/appstore-raw-feedback.json) is the raw data
+- [data/parsed_data/sample-mint/parsed-user-feedback.json](https://github.com/intuit/fawkes/blob/master/data/parsed_data/sample-mint/parsed-user-feedback.json) is the parsed output
 
 ```diff
 --- a/data/raw_data/sample-mint/appstore-raw-feedback.json
@@ -160,6 +174,10 @@ Things to note:
 
 
 ## Run algorithms
+
+```bash
+python fawkes/cli/cli.py run.algo
+```
 
 Post Parsing, one can run a number of algorithms in Fawkes. The 2 which run by default are:
 - Sentiment Analysis
@@ -219,21 +237,27 @@ Fawkes provides categorization in 2 variants.
 [Text Match] uses keywords to determine which [review] gets categorized into which [category]. See the [app-keywords.json] of how a keywords file looks like for a generic application.
 
 - Add your own categories and their related keywords
-- Add the file name to the [`topic-keywords-file`](https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json#L10) in [app-keywords.json]
-- Run the script [src/algorithms/text_match/generate_keywords_weights.py](https://github.com/intuit/fawkes/blob/master/src/algorithms/text_match/generate_keywords_weights.py)
-- It will generate the [app/sample-mint-keywords-with-weight.json](https://github.com/intuit/fawkes/blob/master/app/sample-mint-keywords-with-weight.json) which has the weight associated with each of the keywords for each category
+- Add the file name to the [`algorithm_config.category_keywords_file`](https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json#L45)
+- Run the script:
+```bash
+python fawkes/cli/cli.py generate.text_match.keywords
+```
+- It will generate the [app/category-keywords-weights.json](#text-match) which has the weight associated with each of the keywords for each category
 
 Now you are ready to have your reviews to your custom categories.
 
 #### Deep Learning based Classification
 
-The problem with user reviews is that its incredibly difficult to get labelled data. [Text Match] is an easy way to generate labelled data. Once we have enough labelled data, we can use [src/algorithms/lstm_classifier/lstm_classifier.py](https://github.com/intuit/fawkes/blob/master/src/algorithms/lstm_classifier/lstm_classifier.py)
+The problem with user reviews is that its incredibly difficult to get labelled data. [Text Match] is an easy way to generate labelled data. Once we have enough labelled data, we can use [fawkes/algorithms/categorisation/lstm/trainer.py](https://github.com/intuit/fawkes/blob/master/fawkes/algorithms/categorisation/lstm/trainer.py)
 
 The module `lstm_classifier.py` can be used to train data using the LSTM's. Use [this blog](https://towardsdatascience.com/multi-class-text-classification-with-lstm-using-tensorflow-2-0-d88627c10a35) as a reference.
 
-To use the trained models from the above step, modify the `categorization-algorithm` in the config file.
+To use the trained models from the above step, modify the [`algorithm_config.categorization_algorithm`](https://github.com/intuit/fawkes/blob/master/app/sample-mint-config.json#L41) in the config file.
 
 ## Storing Data
+```bash
+python fawkes/cli/cli.py push.elasticsearch
+```
 
 After parsing and running algorithms, all the data is pushed to [Elastic Search] for advanced searching and indexing capabilities.
 
