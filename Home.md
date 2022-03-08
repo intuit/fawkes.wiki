@@ -25,9 +25,9 @@
   - Use [pyenv] to manage versions of python
 - Clone the fawkes repository and change your current directory to the root of the repository
 - Create a [virtual environment] with python
-  - [`python -m venv .`](#development-setup)
+  - [`python -m venv env`](#development-setup)
 - Activate the virtual environment
-  - [`./bin/activate`](#development-setup)
+  - [`./env/bin/activate`](#development-setup)
 - After [virtual environment] has been activated, install the required packages.
   - [`python -m pip install -r requirements.txt`](#development-setup)
 
