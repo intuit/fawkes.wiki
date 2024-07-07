@@ -28,6 +28,7 @@
   - [`python -m venv env`](#development-setup)
 - Activate the virtual environment
   - [`./env/bin/activate`](#development-setup)
+  - `source env/bin/activate`
 - After [virtual environment] has been activated, install the required packages.
   - [`python -m pip install -r requirements.txt`](#development-setup)
 
